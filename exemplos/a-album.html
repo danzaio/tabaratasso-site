@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo A · Álbum de figurinhas · táBaratasso</title>
+<meta name="theme-color" content="#FFC20E">
+<link rel="stylesheet" href="ex.css">
+<style>
+  body { background: radial-gradient(120% 90% at 30% 10%, #F6F2E9 0%, #ECE6D9 55%, #E2DACA 100%); }
+  .scroll { height: 175svh; }
+  .stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; perspective: 1900px; padding: 76px clamp(12px, 3vw, 40px) 64px; }
+  .tilt { transform-style: preserve-3d; width: min(1180px, 100%); }
+  .album { --rx: 12deg; position: relative; display: grid; grid-template-columns: 1fr 1fr; transform: rotateX(var(--rx)); transform-style: preserve-3d; transform-origin: 50% 70%; }
+  .page { position: relative; box-shadow: 0 46px 60px -36px oklch(45% 0.07 75 / 0.38), 0 2px 3px oklch(45% 0.05 75 / 0.1); background: #FFFEFB; padding: clamp(24px, 3.4vw, 52px); min-height: clamp(520px, 62vh, 640px); transform-style: preserve-3d; }
+  .page--l { display: flex; flex-direction: column; }
+  .page--l .page__head { margin-bottom: auto; } .page--l .ctas { margin-bottom: auto; }
+  .page--l { border-radius: 18px 0 0 18px; background: linear-gradient(90deg, #FFFEFB 84%, #F1ECE1 100%); }
+  .page--r { border-radius: 0 18px 18px 0; background: linear-gradient(270deg, #FFFEFB 86%, #EEE8DB 100%); }
+  .page__head { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); }
+  .page__no { position: absolute; bottom: 18px; font: 600 0.8125rem var(--font-display); color: #B9B09C; }
+  .page--l .page__no { left: 28px; } .page--r .page__no { right: 28px; }
+
+  h1 { font: 640 clamp(2.6rem, 4.6vw, 4.75rem)/0.96 var(--font-display); letter-spacing: -0.035em; margin: clamp(28px, 6vh, 64px) 0 0; max-width: 9ch; }
+  h1 .w { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; vertical-align: top; padding-bottom: 0.06em; }
+  h1 .w > span { display: inline-block; }
+  h1 mark { background: none; color: inherit; position: relative; white-space: nowrap; }
+  h1 mark::before { content: ""; position: absolute; inset: 0.08em -0.1em 0.02em; background: var(--color-accent); border-radius: 6px; z-index: -1; transform-origin: 0 50%; transform: scaleX(var(--hl, 1)); }
+  .lede { font-size: clamp(1.0625rem, 0.4vw + 1rem, 1.3125rem); line-height: 1.45; color: var(--color-ink-2); max-width: 30ch; margin: 22px 0 0; }
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 30px; }
+
+  .nat { position: absolute; top: clamp(22px, 3vw, 44px); right: clamp(22px, 3vw, 48px); width: clamp(104px, 9vw, 128px); --tilt: 5deg; }
+  .nat .sticker { position: relative; aspect-ratio: auto; }
+  .nat img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+  .nat b { display: block; font: 700 0.8125rem/1.1 var(--font-display); padding: 7px 2px 1px; }
+  .nat small { display: block; font-size: 0.6875rem; color: var(--color-muted); padding: 0 2px 3px; }
+
+  .count { font-variant-numeric: tabular-nums; }
+  .fine { margin: 18px 0 0; font-size: 0.75rem; color: var(--color-muted); }
+  .slots { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px) clamp(12px, 1.4vw, 20px); transform-style: preserve-3d; }
+  .slot { transform-style: preserve-3d; }
+  .hole { position: relative; aspect-ratio: 3 / 4; border: 2px dashed #DCD5C4; border-radius: 12px; display: grid; place-items: center; font: 600 clamp(1.5rem, 2.4vw, 2.25rem) var(--font-display); color: #D4CCB8; transform-style: preserve-3d; }
+  .cap { display: flex; gap: 6px; margin-top: 8px; font-size: clamp(0.6875rem, 0.3vw + 0.6rem, 0.8125rem); font-weight: 600; color: var(--color-ink-2); }
+  .cap span { color: #B3A98F; font-variant-numeric: tabular-nums; }
+
+  .sticker { --tilt: 0deg; position: absolute; inset: -3px; container-type: inline-size; background: #fff; border-radius: 12px; padding: 5px; transform: rotate(var(--tilt)); transform-style: preserve-3d; box-shadow: 0 1px 1px oklch(40% 0.04 80 / 0.12), 0 8px 16px -8px oklch(40% 0.06 80 / 0.45); cursor: zoom-in; transition: box-shadow var(--dur-short) var(--ease-out); backface-visibility: hidden; }
+  .sticker:hover { box-shadow: 0 1px 1px oklch(40% 0.04 80 / 0.12), 0 18px 28px -12px oklch(40% 0.06 80 / 0.5); }
+  .shot { height: 100%; border-radius: 8px; background: #fff var(--img) 0 calc(var(--y) * (100cqw - 10px) / -390) / 100% auto no-repeat; }
+  .shiny { background: conic-gradient(from 210deg, #F7F7F4, #D9DEE2, #FFF6CF, #CDD3D8, #FFFFFF, #E6D58A, #F7F7F4); }
+  .shiny::after { content: ""; position: absolute; inset: 5px; border-radius: 8px; pointer-events: none; background: linear-gradient(110deg, transparent 35%, oklch(100% 0 0 / 0.85) 47%, oklch(93% 0.12 95 / 0.55) 52%, transparent 62%) 140% 0 / 260% 100% no-repeat; mix-blend-mode: screen; }
+  .shiny.on::after { animation: shine 3.6s var(--ease-in-out) infinite; }
+  @keyframes shine { 0% { background-position: 140% 0; } 55%, 100% { background-position: -60% 0; } }
+  .badge { position: absolute; top: -9px; right: -7px; background: var(--color-success); color: #fff; font: 700 0.625rem/1 var(--font-body); letter-spacing: 0.04em; padding: 5px 7px; border-radius: var(--radius-pill); transform: translateZ(1px); }
+
+  .pack { position: absolute; z-index: 5; right: clamp(-10px, 2vw, 40px); bottom: clamp(56px, 9vh, 110px); width: clamp(150px, 15vw, 220px); aspect-ratio: 5 / 7; transform: rotate(-12deg); transform-style: preserve-3d; pointer-events: none; filter: drop-shadow(18px 34px 30px oklch(50% 0.12 75 / 0.45)); }
+  .pack__body, .pack__top { position: absolute; left: 0; right: 0; background: linear-gradient(128deg, #FFE27A 0%, #FFC20E 26%, #F5B400 48%, #FFD54A 64%, #EFA800 100%); }
+  .pack__body { top: 13%; bottom: 0; border-radius: 0 0 6px 6px; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 9px repeat-x; display: grid; place-items: center; align-content: center; gap: 6px; text-align: center; color: var(--color-accent-ink); overflow: hidden; }
+  .pack__body::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, oklch(100% 0 0 / 0) 0 22px, oklch(100% 0 0 / 0.18) 22px 26px); }
+  .pack__top { top: 0; height: 13.5%; border-radius: 6px 6px 0 0; mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - 9px) no-repeat, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 9px repeat-x; transform-origin: 85% 100%; }
+  .pack__top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: repeating-linear-gradient(90deg, oklch(45% 0.1 75 / 0.35) 0 6px, transparent 6px 10px); }
+  .pack img { width: 42%; position: relative; }
+  .pack strong { position: relative; font: 760 clamp(0.875rem, 1.2vw, 1.125rem)/1 var(--font-display); letter-spacing: -0.01em; text-transform: uppercase; }
+  .pack span { position: relative; font-size: clamp(0.625rem, 0.7vw, 0.75rem); font-weight: 600; }
+
+  dialog { border: 0; padding: 0; background: none; overflow: visible; }
+  dialog::backdrop { background: oklch(25% 0.02 80 / 0.55); backdrop-filter: blur(4px); }
+  dialog img { width: min(360px, 86vw); border-radius: 30px; box-shadow: 0 40px 80px -30px oklch(20% 0.03 80 / 0.7); border: 8px solid var(--device); }
+  dialog p { color: #fff; text-align: center; font-size: 0.875rem; margin: 12px 0 0; }
+
+  @media (max-width: 860px) {
+    .scroll { height: auto; }
+    .stage { position: relative; height: auto; min-height: 100svh; padding-top: 70px; padding-bottom: 80px; }
+    .album { --rx: 6deg; grid-template-columns: 1fr; }
+    .page { min-height: 0; }
+    .page--l { border-radius: 16px 16px 0 0; background: linear-gradient(180deg, #FFFEFB 88%, #F1ECE1 100%); padding-bottom: 36px; }
+    .page--r { border-radius: 0 0 16px 16px; background: linear-gradient(0deg, #FFFEFB 90%, #EEE8DB 100%); padding-bottom: 48px; }
+    h1 { margin-top: 34px; max-width: 7ch; }
+    .page--l { padding-bottom: 60px; }
+    .tag .long { display: none; }
+    .replay { padding: 10px 14px; font-size: 0.8125rem; }
+    .nat { top: 52px; right: 18px; width: 92px; }
+    .pack { right: 22px; bottom: auto; top: calc(var(--gutter-y, 52%) - 150px); width: 96px; }
+    .slots { gap: 12px 10px; }
+    .note { bottom: 74px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .shiny.on::after { animation: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./"><img src="../img/coin-96.webp" alt="">táBaratasso</a>
+  <span class="tag"><a href="./">Exemplo A<span class="long"> · Álbum de figurinhas</span></a></span>
+</header>
+
+<main class="scroll">
+  <section class="stage" aria-label="Primeira tela">
+    <div class="tilt">
+      <div class="album">
+        <div class="page page--l">
+          <div class="page__head"><span>Álbum do dia</span></div>
+          <h1><span class="w"><span>Oi,</span></span> <span class="w"><span>eu</span></span> <span class="w"><span>sou&nbsp;a</span></span> <span class="w"><span><mark>Nat Promo.</mark></span></span></h1>
+          <p class="lede">Me diz o que você quer comprar. Eu acho a promo e o cupom que funciona, e te aviso quando baixar.</p>
+          <div class="ctas">
+            <a class="btn" data-app href="https://app.vagalume.tec.br/entrar">Abrir o táBaratasso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <span class="soon">Android em breve</span>
+          </div>
+          <div class="nat slot"><div class="sticker" data-big="../img/app/chat-nat.webp" data-cap="Conversa com a Nat"><img src="../img/nat-256.webp" alt="Nat Promo"><b>Nat Promo</b><small>Sua assistente</small></div></div>
+          <span class="page__no">01</span>
+        </div>
+        <div class="page page--r">
+          <div class="page__head"><span>Figurinhas do dia</span><span class="count"><span data-count>7</span> de 7</span></div>
+          <ol class="slots">
+            <li class="slot"><div class="hole">02<div class="sticker shiny" style="--img:url(../img/app/cupons.webp);--y:180;--tilt:-2deg" data-big="../img/app/cupons.webp" data-cap="Cupons testados"><div class="shot"></div><span class="badge">TESTADO HOJE</span></div></div><p class="cap"><span>02</span>Cupom que funciona</p></li>
+            <li class="slot"><div class="hole">03<div class="sticker" style="--img:url(../img/app/promos.webp);--y:205;--tilt:1.5deg" data-big="../img/app/promos.webp" data-cap="Promos do dia"><div class="shot"></div></div></div><p class="cap"><span>03</span>Promos do dia</p></li>
+            <li class="slot"><div class="hole">04<div class="sticker" style="--img:url(../img/app/alertas.webp);--y:60;--tilt:-1deg" data-big="../img/app/alertas.webp" data-cap="Alertas"><div class="shot"></div></div></div><p class="cap"><span>04</span>Alerta que conta</p></li>
+            <li class="slot"><div class="hole">05<div class="sticker" style="--img:url(../img/app/grupo-info.webp);--y:300;--tilt:2deg" data-big="../img/app/grupo-info.webp" data-cap="Lista do grupo"><div class="shot"></div></div></div><p class="cap"><span>05</span>Lista do grupo</p></li>
+            <li class="slot"><div class="hole">06<div class="sticker" style="--img:url(../img/app/canal.webp);--y:150;--tilt:-2.5deg" data-big="../img/app/canal.webp" data-cap="Vitrine de promos"><div class="shot"></div></div></div><p class="cap"><span>06</span>Vitrine</p></li>
+            <li class="slot"><div class="hole">07<div class="sticker" style="--img:url(../img/app/chat-nat.webp);--y:0;--tilt:1deg" data-big="../img/app/chat-nat.webp" data-cap="Conversa com a Nat"><div class="shot"></div></div></div><p class="cap"><span>07</span>Pergunta pra Nat</p></li>
+          </ol>
+          <p class="fine">Telas de exemplo do app, com dados fictícios. Toque numa figurinha para abrir.</p>
+          <span class="page__no">02</span>
+        </div>
+      </div>
+    </div>
+    <div class="pack" aria-hidden="true">
+      <div class="pack__body"><img src="../img/coin-320.webp" alt=""><strong>Pacotinho<br>do dia</strong><span>7 figurinhas</span></div>
+      <div class="pack__top"></div>
+    </div>
+  </section>
+</main>
+<button class="replay" type="button">Abrir outro pacotinho</button>
+<dialog><img alt=""><p></p></dialog>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script type="module">
+  import { appHref } from "../js/links.js";
+  for (const a of document.querySelectorAll("[data-app]")) a.href = appHref(location.search);
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wide = matchMedia("(min-width: 861px)").matches;
+  const album = $(".album"), pack = $(".pack"), top = $(".pack__top"), count = $("[data-count]");
+  const stickers = [$(".nat .sticker"), ...$$(".slots .sticker")];
+
+  // tap a sticker: the full app screen opens out of it
+  const dlg = $("dialog");
+  for (const s of stickers) s.addEventListener("click", () => {
+    $("img", dlg).src = s.dataset.big; $("img", dlg).alt = s.dataset.cap; $("p", dlg).textContent = s.dataset.cap + " · tela de exemplo";
+    dlg.showModal();
+    if (!reduce) gsap.fromTo($("img", dlg), { rotationY: -70, scale: 0.4, opacity: 0, transformPerspective: 1200 }, { rotationY: 0, scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" });
+  });
+  dlg.addEventListener("click", () => dlg.close());
+
+  if (wide) document.documentElement.style.removeProperty("--gutter-y");
+  else document.documentElement.style.setProperty("--gutter-y", $(".page--l").offsetHeight + 70 + "px");
+
+  let tl;
+  function play() {
+    if (reduce) { for (const s of $$(".shiny")) s.classList.add("on"); return; }
+    if (tl) tl.progress(1).kill();
+    tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    const words = $$("h1 .w > span");
+    gsap.set(stickers, { opacity: 0 });
+    gsap.set(top, { clearProps: "all" });
+    $$(".shiny").forEach((s) => s.classList.remove("on"));
+    count.textContent = "0";
+
+    tl.from(album, { rotationX: 34, y: 90, opacity: 0, duration: 1.3 }, 0)
+      .from(words, { yPercent: 110, rotation: 6, duration: 1.1, stagger: 0.06 }, 0.25)
+      .fromTo("h1 mark", { "--hl": 0 }, { "--hl": 1, duration: 0.9, ease: "power3.inOut" }, 0.9)
+      .from([".lede", ".ctas"], { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, 0.7)
+      .from(".hole", { opacity: 0, scale: 0.9, duration: 0.6, stagger: 0.04 }, 0.6)
+      .from(pack, { y: -innerHeight * 1.1, x: -innerWidth * 0.12, rotation: 40, rotationY: -220, scale: 1.25, duration: 1.25, ease: "back.out(1.1)" }, 0.35)
+      .to(pack, { rotation: -6, duration: 0.12, ease: "power1.inOut", yoyo: true, repeat: 3 }, 1.55)
+      .to(pack, { rotation: -12, duration: 0.1 }, 2.03)
+      .to(top, { x: 70, y: -120, rotation: 42, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.05)
+      .to(pack, { scaleY: 1.04, duration: 0.12, yoyo: true, repeat: 1 }, 2.05);
+
+    const p = pack.getBoundingClientRect();
+    const pc = { x: p.left + p.width / 2, y: p.top + p.height * 0.25 };
+    stickers.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      const dx = pc.x - (r.left + r.width / 2), dy = pc.y - (r.top + r.height / 2);
+      const at = 2.35 + i * 0.3;
+      tl.set(s, { opacity: 1 }, at)
+        .from(s, { x: dx, y: dy, duration: 1.05, ease: "power3.out" }, at)
+        .from(s, { z: 420, scale: 0.35, duration: 0.8, ease: "power2.out" }, at)
+        .from(s, { rotationY: -540, rotationX: 25, rotation: i % 2 ? 35 : -35, duration: 1.05, ease: "power2.out" }, at)
+        .fromTo(s, { scale: 1.14 }, { scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false }, at + 0.95)
+        .call(() => { count.textContent = String(i + 1); }, null, at + 0.95);
+    });
+    const end = 2.35 + stickers.length * 0.3 + 1.1;
+    tl.call(() => $$(".shiny").forEach((s) => s.classList.add("on")), null, end)
+      .to(pack, wide ? { y: "+=110", x: "+=70", rotation: -22, duration: 1.2, ease: "power2.inOut" } : { rotation: -18, duration: 1.2, ease: "power2.inOut" }, end - 0.6);
+  }
+
+  if (!reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (wide) {
+      // scroll lays the album flat and the empty pack slides away
+      gsap.to(album, { "--rx": "0deg", scale: 1.03, ease: "none", scrollTrigger: { trigger: ".scroll", start: "top top", end: "bottom bottom", scrub: 0.6 } });
+      gsap.to(".stage .pack", { yPercent: 60, xPercent: 40, rotation: -32, opacity: 0, ease: "none", scrollTrigger: { trigger: ".scroll", start: "top top", end: "60% bottom", scrub: 0.6 } });
+      const tilt = $(".tilt"), rx = gsap.quickTo(tilt, "rotationX", { duration: 0.8, ease: "power3" }), ry = gsap.quickTo(tilt, "rotationY", { duration: 0.8, ease: "power3" });
+      addEventListener("pointermove", (e) => { ry((e.clientX / innerWidth - 0.5) * 6); rx((e.clientY / innerHeight - 0.5) * -4); });
+    }
+  }
+  $(".replay").addEventListener("click", () => { scrollTo(0, 0); play(); });
+  document.fonts.ready.then(play);
+</script>
+</body>
+</html>

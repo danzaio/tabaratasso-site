@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>táBaratasso: cupom testado, promo do dia e uma assistente de promo</title>
+<meta name="description" content="Chega de um grupo de promo pra cada coisa. No táBaratasso tem cupom testado, promo do dia e uma assistente que te avisa quando baixar.">
+<meta name="theme-color" content="#FFC20E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="táBaratasso">
+<meta property="og:title" content="Um grupo de promo pra cada coisa? Acabou.">
+<meta property="og:description" content="Cupom testado, promo do dia e uma assistente de promo que te avisa quando baixar. Um app só.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="táBaratasso: um grupo de promo pra cada coisa? Acabou.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/app/canal-780.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js"); setTimeout(function () { document.documentElement.classList.add("ready"); }, 3500);</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/Flip.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#cupons">Pular para o conteúdo</a>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+
+<header class="nav">
+  <a class="brand" href="#topo" aria-label="táBaratasso, início"><img src="img/coin-96.webp" width="40" height="40" alt="">táBaratasso</a>
+  <a class="btn btn--ink btn--nav" data-app-link data-magnet href="https://app.vagalume.tec.br/entrar">Abrir o app</a>
+</header>
+
+<main>
+  <section class="hero" id="topo" aria-labelledby="hero-h">
+    <div class="hero__copy">
+      <h1 id="hero-h" class="hero__h"><span class="hero__line" data-split>Um grupo de promo pra cada coisa?</span> <span class="hero__stamp" data-stamp>Acabou.</span></h1>
+      <p class="hero__lede" data-rise>Um app só: cupom testado, promo do dia e uma assistente que avisa.</p>
+      <div class="hero__act" data-rise>
+        <a class="btn btn--ink btn--big" data-app-link data-magnet href="https://app.vagalume.tec.br/entrar">Abrir o táBaratasso</a>
+        <a class="btn btn--line btn--big" data-play-link href="#" hidden>Baixar no Google Play</a>
+        <p class="soon" data-play-soon>Android em breve</p>
+      </div>
+    </div>
+
+    <figure class="storm" data-storm>
+      <div class="storm__screen" data-storm-screen>
+        <img src="img/app/canal-780.webp" width="780" height="1688" fetchpriority="high" alt="Tela do canal táBaratasso, com as promos dos grupos num lugar só">
+      </div>
+      <ul class="pings" aria-label="Notificações de grupos de promo, de exemplo">
+        <li class="ping" style="--x: 0%; --y: 2%; --r: -6deg"><b class="ping__ico">PE</b><span><b>Promo Eletro</b>Cupom esgotado</span><i>38</i></li>
+        <li class="ping" style="--x: 60%; --y: 0%; --r: 5deg"><b class="ping__ico">AS</b><span><b>Achadinhos Shopee</b>Corre que acaba</span><i>112</i></li>
+        <li class="ping" style="--x: -4%; --y: 27%; --r: 3deg"><b class="ping__ico">CA</b><span><b>Cupons Amazon</b>Não funciona mais</span><i>57</i></li>
+        <li class="ping" style="--x: 64%; --y: 24%; --r: -4deg"><b class="ping__ico">DN</b><span><b>Desconto Natura</b>Alguém tem cupom?</span><i>9</i></li>
+        <li class="ping" style="--x: 4%; --y: 52%; --r: -3deg"><b class="ping__ico">OC</b><span><b>Ofertas Casa</b>Link quebrado</span><i>21</i></li>
+        <li class="ping" style="--x: 58%; --y: 50%; --r: 6deg"><b class="ping__ico">PT</b><span><b>Promo Tech 24h</b>Já subiu o preço</span><i>74</i></li>
+        <li class="ping" style="--x: 16%; --y: 76%; --r: 4deg"><b class="ping__ico">ML</b><span><b>Promo ML 7</b>Promo de ontem</span><i>203</i></li>
+      </ul>
+      <figcaption class="storm__cap">Tela de exemplo.</figcaption>
+    </figure>
+  </section>
+
+  <div class="ribbon">
+    <div class="ribbon__track" data-ribbon>
+      <div class="ribbon__row"><span class="s-ml">Mercado Livre</span><img src="img/coin-96.webp" width="56" height="56" alt=""><span class="s-amazon">Amazon</span><img src="img/coin-96.webp" width="56" height="56" alt=""><span class="s-shopee">Shopee</span><img src="img/coin-96.webp" width="56" height="56" alt=""><span class="s-magalu">Magalu</span><img src="img/coin-96.webp" width="56" height="56" alt=""><span class="s-natura">Natura</span><img src="img/coin-96.webp" width="56" height="56" alt=""></div>
+      <div class="ribbon__row" aria-hidden="true"><span class="s-ml">Mercado Livre</span><img src="img/coin-96.webp" width="56" height="56" alt=""><span class="s-amazon">Amazon</span><img src="img/coin-96.webp" width="56" height="56" alt=""><span class="s-shopee">Shopee</span><img src="img/coin-96.webp" width="56" height="56" alt=""><span class="s-magalu">Magalu</span><img src="img/coin-96.webp" width="56" height="56" alt=""><span class="s-natura">Natura</span><img src="img/coin-96.webp" width="56" height="56" alt=""></div>
+    </div>
+  </div>
+
+  <section class="coupons" id="cupons" aria-labelledby="cupons-h" data-section="cupons">
+    <div class="coupons__pin" data-rack-pin>
+     <div class="reel" data-reel>
+      <div class="coupons__head">
+        <h2 id="cupons-h" data-split>Cupom que funciona, testado hoje.</h2>
+        <p class="lead">A gente testa. O que não funcionou sai da lista.</p>
+      </div>
+      <ol class="rack" data-rack>
+        <li class="ticket">
+          <span class="chip s-ml">Mercado Livre</span>
+          <h3>R$ 60 OFF acima de R$ 299</h3>
+          <p class="check check--ok"><i aria-hidden="true"></i>Testado hoje 07:48</p>
+          <p class="ticket__code"><code>EXEMPLO60</code><button class="copy" type="button" data-copy="EXEMPLO60">Copiar</button></p>
+        </li>
+        <li class="ticket">
+          <span class="chip s-amazon">Amazon</span>
+          <h3>R$ 20 OFF acima de R$ 119</h3>
+          <p class="check check--ok"><i aria-hidden="true"></i>Testado hoje 05:13</p>
+          <p class="ticket__code"><code>EXEMPLO20</code><button class="copy" type="button" data-copy="EXEMPLO20">Copiar</button></p>
+        </li>
+        <li class="ticket ticket--fail" data-fail>
+          <span class="chip s-natura">Natura</span>
+          <h3>15% OFF em perfumaria</h3>
+          <p class="check check--no"><i aria-hidden="true"></i>Não funcionou 09:02</p>
+          <p class="ticket__code"><code>EXEMPLO15</code><span class="ticket__out">Saiu da lista</span></p>
+        </li>
+        <li class="ticket">
+          <span class="chip s-shopee">Shopee</span>
+          <h3>R$ 15 OFF acima de R$ 99</h3>
+          <p class="check"><i aria-hidden="true"></i>Ainda não testado</p>
+          <p class="ticket__code"><code>EXEMPLOSHP</code><button class="copy" type="button" data-copy="EXEMPLOSHP">Copiar</button></p>
+        </li>
+        <li class="ticket ticket--shot">
+          <figure>
+            <img src="img/app/cupons-780.webp" width="780" height="1688" loading="lazy" alt="Tela da aba Cupons do app, com cupons testados hoje">
+            <figcaption>A aba Cupons. Tela de exemplo.</figcaption>
+          </figure>
+        </li>
+      </ol>
+     </div>
+    </div>
+  </section>
+
+  <section class="deals" id="promos" aria-labelledby="promos-h" data-section="promos">
+    <div class="mast" data-mast>
+      <span class="mast__flood" data-flood aria-hidden="true"></span>
+      <h2 id="promos-h" class="mast__h" data-drop>Promos do dia</h2>
+      <p class="mast__lede">Com o preço de antes riscado. Escolhe a loja.</p>
+      <div class="mast__tools">
+        <div class="seg" role="group" aria-label="Ordem">
+          <button type="button" aria-pressed="true" data-sort="recent">Mais recentes</button>
+          <button type="button" aria-pressed="false" data-sort="off">Maior desconto</button>
+        </div>
+        <div class="stores" role="group" aria-label="Loja">
+          <button type="button" aria-pressed="true" data-store="all">Todas</button>
+          <button type="button" aria-pressed="false" data-store="ml">Mercado Livre</button>
+          <button type="button" aria-pressed="false" data-store="amazon">Amazon</button>
+          <button type="button" aria-pressed="false" data-store="shopee">Shopee</button>
+          <button type="button" aria-pressed="false" data-store="magalu">Magalu</button>
+          <button type="button" aria-pressed="false" data-store="natura">Natura</button>
+        </div>
+      </div>
+    </div>
+    <ul class="shelf" data-shelf>
+      <li class="deal" data-store="amazon" data-recent="21" data-off="50"><span class="chip s-amazon">Amazon</span><img src="img/p/15.webp" width="480" height="480" loading="lazy" alt=""><h3>Sanduicheira Elétrica Cadence Click 127V</h3><p class="was"><s>R$ 159,90</s> <b>-50%</b></p><p class="price" data-price="80.12">R$ <span>80,12</span></p><p class="age">há 21 min</p></li>
+      <li class="deal" data-store="ml" data-recent="78" data-off="48"><span class="chip s-ml">Mercado Livre</span><img src="img/p/14.webp" width="480" height="480" loading="lazy" alt=""><h3>Air Fryer Philco 6,5L Visor</h3><p class="was"><s>R$ 541,43</s> <b>-48%</b></p><p class="price" data-price="283.10">R$ <span>283,10</span></p><p class="age">há 1 h <em>Frete grátis</em></p></li>
+      <li class="deal" data-store="amazon" data-recent="214" data-off="43"><span class="chip s-amazon">Amazon</span><img src="img/p/12.webp" width="480" height="480" loading="lazy" alt=""><h3>Headphone I2GO Bass 300 Bluetooth</h3><p class="was"><s>R$ 149,90</s> <b>-43%</b></p><p class="price" data-price="85.40">R$ <span>85,40</span></p><p class="age">há 3 h</p></li>
+      <li class="deal" data-store="shopee" data-recent="240" data-off="44"><span class="chip s-shopee">Shopee</span><img src="img/p/11.webp" width="480" height="480" loading="lazy" alt=""><h3>Kit Celebridades Lola Cosmetics</h3><p class="was"><s>R$ 79,99</s> <b>-44%</b></p><p class="price" data-price="44.90">R$ <span>44,90</span></p><p class="age">há 4 h <em>Frete grátis</em></p></li>
+      <li class="deal" data-store="ml" data-recent="562" data-off="55"><span class="chip s-ml">Mercado Livre</span><img src="img/p/8.webp" width="480" height="480" loading="lazy" alt=""><h3>Cafeteira Nescafé Dolce Gusto Genio S Plus</h3><p class="was"><s>R$ 1.099,99</s> <b>-55%</b></p><p class="price" data-price="494.99">R$ <span>494,99</span></p><p class="age">há 9 h</p></li>
+      <li class="deal" data-store="magalu" data-recent="577" data-off="60"><span class="chip s-magalu">Magalu</span><img src="img/p/7.webp" width="480" height="480" loading="lazy" alt=""><h3>Faqueiro Hércules Inox 30 Peças</h3><p class="was"><s>R$ 329,90</s> <b>-60%</b></p><p class="price" data-price="132.29">R$ <span>132,29</span></p><p class="age">há 9 h</p></li>
+      <li class="deal" data-store="natura" data-recent="623" data-off="41"><span class="chip s-natura">Natura</span><img src="img/p/4.webp" width="480" height="480" loading="lazy" alt=""><h3>Deo Parfum Una Artisan 75 ml</h3><p class="was"><s>R$ 329,90</s> <b>-41%</b></p><p class="price" data-price="193.49">R$ <span>193,49</span></p><p class="age">há 10 h</p></li>
+      <li class="deal" data-store="ml" data-recent="736" data-off="51"><span class="chip s-ml">Mercado Livre</span><img src="img/p/2.webp" width="480" height="480" loading="lazy" alt=""><h3>Tênis Kappa Pulse Rx</h3><p class="was"><s>R$ 289,99</s> <b>-51%</b></p><p class="price" data-price="142.99">R$ <span>142,99</span></p><p class="age">há 12 h</p></li>
+    </ul>
+    <p class="fine container">Produtos e preços de um dia de teste do app, de exemplo.</p>
+  </section>
+
+  <section class="helper" id="assistente" aria-labelledby="assistente-h" data-section="assistente">
+    <div class="helper__head">
+      <img class="helper__face" src="img/nat-256.webp" width="256" height="256" loading="lazy" alt="Foto da assistente de promo do táBaratasso">
+      <h2 id="assistente-h" data-split>Sua assistente de promo fica de olho por você.</h2>
+      <p class="lead">Pede do jeito que você fala. Ela acha e te avisa quando baixar.</p>
+    </div>
+    <div class="try" data-try>
+      <div class="try__chat" data-chat aria-live="polite" aria-label="Conversa de exemplo com a assistente">
+        <p class="b b--her">Oi! Me diz o que você quer comprar.</p>
+        <p class="b b--me">Tem promo de air fryer até 300?</p>
+        <p class="b b--her">Não achei nada disso agora. Quer que eu crie um alerta e te avise quando aparecer?</p>
+      </div>
+      <div class="try__asks" role="group" aria-label="Perguntas para testar">
+        <button type="button" class="ask" data-ask="fryer">Tem promo de air fryer até 300?</button>
+        <button type="button" class="ask" data-ask="today">Quais as melhores promos de hoje?</button>
+        <button type="button" class="ask" data-ask="ps5">Me avisa quando o PS5 baixar</button>
+      </div>
+      <p class="fine">Conversa de exemplo, com as frases do app.</p>
+    </div>
+    <figure class="helper__shot" data-tilt>
+      <img src="img/app/alertas-780.webp" width="780" height="1688" loading="lazy" alt="Tela de Alertas do app, com o que a assistente está vigiando">
+      <figcaption>Alertas no app. Tela de exemplo.</figcaption>
+    </figure>
+  </section>
+
+  <section class="crew" id="grupos" aria-labelledby="grupos-h" data-section="grupos">
+    <div class="crew__head">
+      <h2 id="grupos-h" data-split>Chama a galera. A assistente vem junto.</h2>
+      <p class="lead">Monta a lista do churrasco com os amigos. Ela sugere promo pra todo mundo e avisa no grupo.</p>
+    </div>
+    <div class="crew__stage" data-crew>
+      <figure class="crew__shot crew__shot--a">
+        <img src="img/app/grupo-info-780.webp" width="780" height="1688" loading="lazy" alt="Tela de um grupo do app, com o objetivo e a lista do grupo">
+      </figure>
+      <figure class="crew__shot crew__shot--b">
+        <img src="img/app/conversas-780.webp" width="780" height="1688" loading="lazy" alt="Tela de Conversas do app, com grupos e a assistente">
+      </figure>
+      <ul class="list" aria-label="Lista do grupo, de exemplo">
+        <li data-tick><i aria-hidden="true"></i>Picanha 2kg</li>
+        <li data-tick><i aria-hidden="true"></i>Cerveja lata 12 unidades</li>
+        <li data-tick><i aria-hidden="true"></i>Pão de alho</li>
+      </ul>
+      <p class="crew__cap fine">Grupo de exemplo.</p>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="coins" data-coins aria-hidden="true"></div>
+    <h2 id="close-h" class="close__h" data-split>O que você quer comprar?</h2>
+    <div class="close__act">
+      <a class="btn btn--ink btn--big" data-app-link data-magnet href="https://app.vagalume.tec.br/entrar">Abrir o táBaratasso</a>
+      <a class="btn btn--line btn--big" data-play-link href="#" hidden>Baixar no Google Play</a>
+      <p class="soon" data-play-soon>Android em breve</p>
+    </div>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Seções" data-dock>
+  <a href="#cupons" data-dock-to="cupons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4a2 2 0 0 0 0-4V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z" transform="translate(0 1.5)"/><path d="M14 5.5v12" stroke-dasharray="2 2"/></svg>Cupons</a>
+  <a href="#promos" data-dock-to="promos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></svg>Promos</a>
+  <a href="#assistente" data-dock-to="assistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Assistente</a>
+  <a href="#grupos" data-dock-to="grupos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Grupos</a>
+</nav>
+
+<p class="toast" role="status" data-toast></p>
+
+<footer class="foot">
+  <a class="brand" href="#topo"><img src="img/coin-96.webp" width="40" height="40" alt="">táBaratasso</a>
+  <ul class="foot__links">
+    <li><a href="https://app.vagalume.tec.br/como-funciona">Como funciona</a></li>
+    <li><a href="https://app.vagalume.tec.br/privacidade">Privacidade</a></li>
+  </ul>
+  <p>Telas, conversas, cupons e preços de exemplo, com dados fictícios do app. Os códigos EXEMPLO não valem em loja.</p>
+  <p>VAGALUME DESIGN E PUBLICIDADE LTDA<br>CNPJ 42.861.019/0001-72</p>
+</footer>
+</body>
+</html>

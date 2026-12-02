@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo B · Encarte vivo · táBaratasso</title>
+<meta name="theme-color" content="#FFC20E">
+<link rel="stylesheet" href="ex.css">
+<style>
+  .mast { position: relative; background: var(--color-accent); padding: 86px clamp(16px, 4vw, 64px) clamp(26px, 4vh, 44px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; overflow: clip; }
+  .mast::after { content: ""; position: absolute; inset: auto 0 0; height: 10px; background: repeating-linear-gradient(90deg, var(--color-ink) 0 18px, transparent 18px 30px); opacity: 0.9; }
+  .title { margin: 0; font: 800 clamp(3.4rem, 10.5vw, 10.5rem)/0.82 var(--font-display); letter-spacing: -0.055em; color: var(--color-ink); }
+  .title .row { display: block; white-space: nowrap; }
+  .title .row--2 { padding-left: 0.9em; }
+  .title .ch { display: inline-block; }
+  .mast__side { display: grid; justify-items: end; gap: 14px; padding-bottom: 8px; text-align: right; }
+  .mast__side p { margin: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-ink); }
+  .btn--ink { background: var(--color-ink); color: #fff; box-shadow: 0 10px 24px -12px oklch(20% 0.03 250 / 0.6); }
+  .stores { display: flex; gap: 6px; }
+  .stores span { font-size: 0.75rem; font-weight: 700; padding: 6px 10px; border-radius: var(--radius-pill); }
+
+  .grid { --rule: 3px solid var(--color-ink); display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; max-width: 1440px; margin: 0 auto; perspective: 1400px; border-bottom: var(--rule); }
+  .cell { position: relative; padding: clamp(16px, 2vw, 28px); border-right: var(--rule); border-bottom: var(--rule); background: #fff; transform-origin: 50% 0; backface-visibility: hidden; }
+  .grid > .cell:nth-child(3), .grid > .cell:nth-child(5) { border-right: 0; }
+  .grid > .cell:nth-child(4), .grid > .cell:nth-child(5) { border-bottom: 0; }
+  .nat { grid-row: span 2; display: grid; grid-template-columns: auto 1fr; gap: 0 22px; align-content: start; }
+  .nat__face { width: clamp(76px, 7vw, 112px); aspect-ratio: 1; border-radius: 22px; object-fit: cover; grid-row: span 2; }
+  .nat small { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-text); align-self: end; }
+  h1 { margin: 6px 0 0; font: 700 clamp(2.1rem, 3.4vw, 3.6rem)/0.98 var(--font-display); letter-spacing: -0.035em; }
+  .lede { grid-column: 1 / -1; font-size: clamp(1.0625rem, 0.4vw + 1rem, 1.3125rem); line-height: 1.45; color: var(--color-ink-2); max-width: 34ch; margin: 20px 0 0; }
+  .chat { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 22px; max-width: 460px; padding: 16px; border-radius: 22px; background: var(--color-chat); }
+  .b { margin: 0; max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 0.9375rem; line-height: 1.4; box-shadow: var(--shadow-inner); }
+  .b--me { justify-self: end; background: var(--color-bubble-out); border-bottom-right-radius: 6px; }
+  .b--nat { background: #fff; border-bottom-left-radius: 6px; }
+  .b--nat b { font-family: ui-monospace, monospace; background: var(--color-accent-soft); padding: 1px 6px; border-radius: 6px; }
+  .dots { display: inline-flex; gap: 4px; padding: 12px 14px; background: #fff; border-radius: 16px; width: max-content; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-muted); }
+
+  .burst { position: absolute; z-index: 3; top: clamp(150px, 21vh, 210px); right: clamp(16px, 3.5vw, 56px); width: clamp(120px, 11vw, 168px); aspect-ratio: 1; display: grid; place-items: center; text-align: center; color: #fff; background: var(--color-sale); font: 800 clamp(0.95rem, 1.2vw, 1.25rem)/1 var(--font-display); text-transform: uppercase; clip-path: polygon(50% 0, 59% 13%, 75% 6%, 77% 23%, 94% 25%, 86% 41%, 100% 52%, 85% 62%, 92% 79%, 74% 80%, 68% 97%, 54% 87%, 40% 99%, 33% 83%, 15% 88%, 16% 70%, 0 62%, 13% 49%, 4% 33%, 21% 28%, 21% 10%, 38% 13%); transform: rotate(-8deg); }
+  .burst span { display: block; padding: 0 18%; }
+
+  .prod { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; min-height: clamp(230px, 31vh, 300px); }
+  .chip { justify-self: start; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.04em; padding: 5px 9px; border-radius: var(--radius-pill); }
+  .ml { background: var(--store-ml); color: var(--store-ml-ink); } .amz { background: var(--store-amazon); color: var(--store-amazon-ink); }
+  .shp { background: var(--store-shopee); color: var(--store-shopee-ink); } .mgl { background: var(--store-magalu); color: var(--store-magalu-ink); }
+  .nat-store { background: #F07C00; color: #fff; }
+  .prod img { width: 100%; height: clamp(110px, 16vh, 170px); object-fit: contain; transition: transform var(--dur-long) var(--ease-out); }
+  .prod:hover img { transform: scale(1.06) rotate(-2deg); }
+  .prod h2 { margin: 0; font: 600 clamp(0.875rem, 0.4vw + 0.75rem, 1.0625rem)/1.25 var(--font-body); }
+  .was { position: relative; display: inline-block; font-size: 0.8125rem; color: var(--color-muted); }
+  .was::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: var(--color-sale); transform-origin: 0 50%; transform: scaleX(var(--s, 1)); }
+  .price { display: flex; align-items: flex-start; gap: 2px; color: var(--color-sale); font: 800 clamp(2.2rem, 3.6vw, 3.6rem)/0.9 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .price small { font-size: 0.42em; margin-top: 0.12em; letter-spacing: 0; }
+  .price .rs { font-size: 0.32em; margin: 0.2em 4px 0 0; letter-spacing: 0; }
+  .off { position: absolute; top: clamp(16px, 2vw, 28px); right: clamp(16px, 2vw, 28px); background: var(--color-sale); color: #fff; font: 800 0.8125rem var(--font-body); padding: 5px 8px; border-radius: 8px; }
+  .fine { max-width: 1440px; margin: 0 auto; padding: 14px clamp(16px, 2vw, 28px) 90px; font-size: 0.75rem; color: var(--color-muted); }
+
+  @media (max-width: 860px) {
+    .mast { grid-template-columns: 1fr; padding-top: 74px; }
+    .mast__side { justify-items: start; text-align: left; }
+    .title .row--2 { padding-left: 0.5em; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .nat { grid-column: 1 / -1; grid-row: auto; border-right: 0; }
+    .grid > .cell:nth-child(2), .grid > .cell:nth-child(4) { border-right: var(--rule); }
+    .grid > .cell:nth-child(3), .grid > .cell:nth-child(5) { border-right: 0; }
+    .grid > .cell:nth-child(2), .grid > .cell:nth-child(3) { border-bottom: var(--rule); }
+    .burst { top: -58px; bottom: auto; right: 10px; width: 88px; font-size: 0.75rem; }
+    .tag .long { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./"><img src="../img/coin-96.webp" alt="">táBaratasso</a>
+  <span class="tag"><a href="./">Exemplo B<span class="long"> · Encarte vivo</span></a></span>
+</header>
+
+<section class="mast" aria-label="Ofertas da Nat">
+  <h2 class="title" aria-label="Ofertas da Nat"><span class="row">Ofertas</span><span class="row row--2">da Nat</span></h2>
+  <div class="mast__side">
+    <p>Encarte de hoje</p>
+    <a class="btn btn--ink" data-app href="https://app.vagalume.tec.br/entrar">Abrir o táBaratasso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <div class="stores" aria-label="Lojas"><span class="ml">Mercado Livre</span><span class="amz">Amazon</span><span class="shp">Shopee</span><span class="mgl">Magalu</span></div>
+  </div>
+</section>
+
+<main class="grid">
+  <article class="cell nat">
+    <img class="nat__face" src="../img/nat-256.webp" alt="Nat Promo">
+    <small>Nat Promo · sua assistente</small>
+    <h1>Oi, eu sou a Nat Promo.</h1>
+    <p class="lede">Me diz o que você quer comprar. Eu acho a promo e o cupom que funciona, e te aviso quando baixar.</p>
+    <div class="chat" aria-label="Conversa de exemplo">
+      <p class="b b--me">Tem cupom da Natura?</p>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="b b--nat">Tem sim! O <b>CEREJA</b> dá 15% OFF em perfumaria. Toque no cupom para copiar.</p>
+    </div>
+    <div class="burst"><span>Cupom testado hoje</span></div>
+  </article>
+  <article class="cell prod"><span class="chip amz">Amazon</span><img src="../img/ex/shampoo.webp" alt=""><div><h2>Shampoo Infantil Johnson's Baby 400 ml</h2><span class="was">R$ 34,99</span><div class="price" data-v="17.59"><span class="rs">R$</span><span class="int">17</span><small>,59</small></div></div></article>
+  <article class="cell prod"><span class="chip amz">Amazon</span><img src="../img/ex/sanduicheira.webp" alt=""><div><h2>Sanduicheira Elétrica Cadence Click 127V</h2><span class="was">R$ 159,90</span><div class="price" data-v="80.12"><span class="rs">R$</span><span class="int">80</span><small>,12</small></div></div></article>
+  <article class="cell prod"><span class="chip amz">Amazon</span><img src="../img/ex/fone.webp" alt=""><div><h2>Headphone I2GO Bass 300 Bluetooth</h2><span class="was">R$ 149,90</span><div class="price" data-v="85.40"><span class="rs">R$</span><span class="int">85</span><small>,40</small></div></div></article>
+  <article class="cell prod"><span class="chip nat-store">Natura</span><img src="../img/ex/perfume.webp" alt=""><div><h2>Deo Parfum Feminino Una Artisan 75 ml</h2><span class="was">R$ 329,90</span><div class="price" data-v="193.49"><span class="rs">R$</span><span class="int">193</span><small>,49</small></div></div></article>
+</main>
+<p class="fine">Preços, cupons e conversa de exemplo, com dados fictícios do app.</p>
+<button class="replay" type="button">Ver de novo</button>
+
+<script src="../vendor/gsap.min.js"></script>
+<script type="module">
+  import { appHref } from "../js/links.js";
+  for (const a of document.querySelectorAll("[data-app]")) a.href = appHref(location.search);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // split the masthead into letters (the h2 keeps its label for screen readers)
+  for (const row of $$(".title .row")) {
+    const chars = [...row.textContent];
+    row.replaceChildren(...chars.map((c) => {
+      if (c === " ") return " ";
+      const s = document.createElement("span");
+      s.className = "ch"; s.ariaHidden = "true"; s.textContent = c;
+      return s;
+    }));
+  }
+
+  let tl;
+  function play() {
+    if (reduce) return;
+    if (tl) tl.progress(1).kill();
+    gsap.killTweensOf(".burst");
+    tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: () => gsap.to(".burst", { rotation: -2, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1 }) });
+    tl.from(".mast", { yPercent: -100, duration: 0.9 }, 0)
+      .from(".title .ch", { yPercent: 120, rotation: () => gsap.utils.random(-14, 14), duration: 0.9, ease: "back.out(2)", stagger: 0.035 }, 0.35)
+      .from(".mast__side > *", { y: 20, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.7)
+      .from(".cell", { rotationX: -100, opacity: 0, duration: 1.1, stagger: 0.12 }, 0.8)
+      .from(".was", { "--s": 0, duration: 0.5, ease: "power2.inOut", stagger: 0.12 }, 1.6)
+      .from(".burst", { scale: 0, rotation: -220, duration: 1.1, ease: "back.out(1.8)" }, 1.4)
+      .from(".b--me", { y: 14, scale: 0.9, opacity: 0, duration: 0.5, transformOrigin: "100% 100%" }, 1.6)
+      .from(".dots", { opacity: 0, duration: 0.2 }, 2.0)
+      .from(".dots i", { y: -4, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 5, stagger: 0.1 }, 2.0)
+      .to(".dots", { height: 0, padding: 0, opacity: 0, duration: 0.25 }, 3.1)
+      .from(".b--nat", { y: 14, scale: 0.9, opacity: 0, duration: 0.6, transformOrigin: "0 100%" }, 3.2);
+    for (const p of $$(".price")) {
+      const v = Number(p.dataset.v), o = { n: 0 }, int = p.querySelector(".int"), cents = p.querySelector("small");
+      tl.to(o, { n: v, duration: 1.4, ease: "power3.out", onUpdate: () => { int.textContent = Math.floor(o.n); cents.textContent = "," + String(Math.round((o.n % 1) * 100)).padStart(2, "0").slice(0, 2); }, onComplete: () => { int.textContent = Math.floor(v); cents.textContent = "," + p.dataset.v.split(".")[1]; } }, 1.3);
+    }
+  }
+  document.querySelector(".replay").addEventListener("click", () => { scrollTo(0, 0); play(); });
+  document.fonts.ready.then(play);
+</script>
+</body>
+</html>

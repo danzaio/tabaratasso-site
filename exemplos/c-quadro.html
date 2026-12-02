@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo C · Quadro de promos · táBaratasso</title>
+<meta name="theme-color" content="#FFC20E">
+<link rel="stylesheet" href="ex.css">
+<style>
+  /* one type size for every word on the page: rank comes from weight, case and the reversed plate */
+  :root { --one: clamp(1.125rem, 0.9vw + 0.8rem, 1.5rem); --rake: -9deg; --ivory: #FFFBEF; --glass: oklch(22% 0.02 80 / 0.86); }
+  body { background: #F2B705; font-size: var(--one); }
+  .bed { position: fixed; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 50% 50%, #FFD84A 0%, #F7BE0A 55%, #E2A400 100%); overflow: hidden; }
+  .bed::before { content: ""; position: absolute; inset: -40% -10%; background: linear-gradient(81deg, transparent 40%, oklch(100% 0.05 95 / 0.55) 50%, transparent 60%); animation: sweep 7s var(--ease-in-out) infinite; }
+  @keyframes sweep { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+  .bar .brand { font-size: var(--one); }
+  .pin { height: 100svh; display: flex; align-items: center; overflow: clip; }
+  .rack { display: flex; gap: clamp(18px, 2vw, 30px); padding: 90px clamp(24px, 5vw, 80px) 70px; will-change: transform; }
+  .slide { flex: none; width: clamp(300px, 31vw, 440px); min-height: clamp(440px, 66vh, 600px); transform: skewX(var(--rake)); border-radius: 10px; padding: clamp(22px, 2.4vw, 34px); background: var(--glass); color: var(--ivory); box-shadow: 0 30px 50px -30px oklch(30% 0.08 70 / 0.7), inset 0 1px 0 oklch(100% 0 0 / 0.12); }
+  .slide > * { transform: skewX(calc(var(--rake) * -1)); }
+  .slide--pane { background: var(--ivory); color: var(--color-ink); }
+  .k { display: block; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.65; margin-bottom: 18px; }
+  h1, p { font: inherit; margin: 0; }
+  h1 { font-weight: 800; }
+  .slide--pane p { margin-top: 14px; color: var(--color-ink-2); }
+  .plate { display: inline-flex; gap: 10px; align-items: center; margin-top: 26px; background: var(--color-ink); color: var(--color-accent); font-weight: 800; padding: 14px 20px; border-radius: 8px; text-decoration: none; }
+  .plate svg { width: 1em; height: 1em; }
+  .soon { display: block; margin-top: 14px; font-size: inherit; }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .rows li { display: grid; grid-template-columns: 4.2em 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 2px solid oklch(100% 0 0 / 0.16); }
+  .rows li b { font-weight: 800; }
+  .code { font-family: ui-monospace, monospace; letter-spacing: 0.02em; }
+  .mark { width: 0.95em; height: 0.95em; border-radius: 50%; background: #2FBF71; }
+  .mark--no { background: none; border: 3px solid var(--ivory); }
+  .mark--x { background: #FF5A4A; }
+  .legend { margin-top: 18px; display: grid; gap: 6px; opacity: 0.8; }
+  .legend span { display: flex; gap: 10px; align-items: center; }
+  .t { display: grid; grid-template-columns: 3.4em 1fr; gap: 12px; padding: 12px 0; border-bottom: 2px solid oklch(100% 0 0 / 0.16); }
+  .t time { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .hi { background: var(--color-accent); color: var(--color-accent-ink); padding: 0 6px; border-radius: 4px; font-weight: 800; }
+  .phone { padding: 14px; width: auto; align-self: center; }
+  .phone img { height: min(62vh, 560px); width: auto; border-radius: 14px; }
+  .fine { position: fixed; left: clamp(16px, 4vw, 48px); bottom: 20px; margin: 0; font-size: 0.8125rem; color: var(--color-accent-ink); }
+
+  @media (max-width: 860px) {
+    :root { --rake: -5deg; }
+    .pin { height: auto; display: block; }
+    .rack { flex-direction: column; padding-top: 76px; padding-bottom: 90px; }
+    .slide { width: auto; min-height: 0; }
+    .phone img { height: auto; width: 100%; }
+    .tag .long { display: none; }
+    .fine { position: static; padding: 0 20px 90px; }
+  }
+</style>
+</head>
+<body>
+<div class="bed" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="./"><img src="../img/coin-96.webp" alt="">táBaratasso</a>
+  <span class="tag"><a href="./">Exemplo C<span class="long"> · Quadro de promos</span></a></span>
+</header>
+
+<main class="scroll">
+  <section class="pin">
+    <div class="rack">
+      <article class="slide slide--pane">
+        <span class="k">Nat Promo · sua assistente</span>
+        <h1>Oi, eu sou a Nat Promo.</h1>
+        <p>Me diz o que você quer comprar. Eu acho a promo e o cupom que funciona, e te aviso quando baixar.</p>
+        <a class="plate" data-app href="https://app.vagalume.tec.br/entrar">ABRIR O TÁBARATASSO <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <span class="soon">Android em breve</span>
+      </article>
+      <article class="slide">
+        <span class="k">Cupons de hoje</span>
+        <ul class="rows">
+          <li><b>ML</b><span class="code">EXEMPLO60</span><i class="mark"></i></li>
+          <li><b>AMZ</b><span class="code">EXEMPLO20</span><i class="mark"></i></li>
+          <li><b>SHP</b><span class="code">EXEMPLO15</span><i class="mark mark--no"></i></li>
+          <li><b>NAT</b><span class="code">EXEMPLO10</span><i class="mark mark--x"></i></li>
+        </ul>
+        <div class="legend"><span><i class="mark"></i>testado hoje</span><span><i class="mark mark--no"></i>ainda não testado</span><span><i class="mark mark--x"></i>não funcionou</span></div>
+      </article>
+      <article class="slide">
+        <span class="k">Hoje com a Nat</span>
+        <div class="t"><time>07:03</time><span>Você: tem cupom da Natura?</span></div>
+        <div class="t"><time>07:04</time><span>Nat: <span class="hi">CEREJA</span> dá 15% OFF em perfumaria</span></div>
+        <div class="t"><time>08:28</time><span>Churrasco de sábado: picanha na lista</span></div>
+        <div class="t"><time>11:33</time><span>Omo 2x 750 ml por R$ 13,29</span></div>
+      </article>
+      <article class="slide">
+        <span class="k">Alerta · air fryer até R$ 300</span>
+        <div class="t"><time>Hoje</time><span>142 promos conferidas · nenhuma bateu</span></div>
+        <div class="t"><time>Quase</time><span>Mondial 4 L por R$ 319</span></div>
+        <div class="t"><time>Você</time><span>Subir o teto para R$ 320?</span></div>
+      </article>
+      <article class="slide phone"><img src="../img/app/chat-nat.webp" alt="Conversa com a Nat Promo, tela de exemplo"></article>
+    </div>
+  </section>
+</main>
+<p class="fine">Telas, cupons e preços de exemplo, com dados fictícios.</p>
+<button class="replay" type="button">Ver de novo</button>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script type="module">
+  import { appHref } from "../js/links.js";
+  for (const a of document.querySelectorAll("[data-app]")) a.href = appHref(location.search);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wide = matchMedia("(min-width: 861px)").matches;
+  const rack = document.querySelector(".rack");
+
+  if (!reduce && wide) {
+    // the rack travels sideways along the rake while you scroll down
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to(rack, { x: () => -(rack.scrollWidth - innerWidth), ease: "none", scrollTrigger: { trigger: ".pin", pin: true, start: "top top", end: () => "+=" + (rack.scrollWidth - innerWidth), scrub: 0.7, invalidateOnRefresh: true } });
+  }
+  let tl;
+  function play() {
+    if (reduce) return;
+    if (tl) tl.progress(1).kill();
+    tl = gsap.timeline({ defaults: { ease: "expo.out" } })
+      .from(".slide", { x: () => innerWidth * 0.8, y: () => -innerWidth * 0.8 * Math.tan(9 * Math.PI / 180), opacity: 0, duration: 1.3, stagger: 0.12 }, 0.1)
+      .from(".slide h1, .slide--pane p, .plate, .soon", { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.6)
+      .from(".rows li, .t", { x: 30, opacity: 0, duration: 0.6, stagger: 0.06 }, 0.9)
+      .from(".rows .mark", { scale: 0, duration: 0.5, ease: "back.out(3)", stagger: 0.15 }, 1.4)
+      .from(".hi", { backgroundSize: "0% 100%", duration: 0.6 }, 1.8);
+  }
+  document.querySelector(".replay").addEventListener("click", () => { scrollTo(0, 0); play(); });
+  document.fonts.ready.then(play);
+</script>
+</body>
+</html>

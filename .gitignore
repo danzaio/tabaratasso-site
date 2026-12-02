@@ -1,7 +1,8 @@
-.planning/
-node_modules/
-dist/
+.hallmark/
 .impeccable/
 .pi/
-.hallmark/
+.planning/
+.shots/
+dist/
+node_modules/
 test-results/
