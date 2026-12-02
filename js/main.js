@@ -44,15 +44,21 @@ const STORE = {
 let sortBy = "recent";
 let store = "all";
 
+let flip;
 function arrange() {
   const cells = $$(".deal", shelf);
+  flip?.progress(1).kill(); // a tap mid-flip starts from the settled layout
   const state = motion && window.Flip ? Flip.getState(cells) : null;
+  const before = shelf.offsetHeight;
   cells.sort((a, b) => (sortBy === "recent" ? a.dataset.recent - b.dataset.recent : b.dataset.off - a.dataset.off));
   shelf.append(...cells);
   for (const c of cells) c.classList.toggle("is-out", store !== "all" && c.dataset.store !== store);
   if (!state) return;
-  Flip.from(state, {
+  // absolute: true lifts every card out of flow while it flies; hold the shelf open so the page below stays put
+  shelf.style.minHeight = `${Math.max(before, shelf.offsetHeight)}px`;
+  flip = Flip.from(state, {
     duration: 0.75, ease: "back.out(1.4)", stagger: 0.03, absolute: true, nested: true,
+    onComplete: () => { shelf.style.minHeight = ""; ScrollTrigger.refresh(); },
     onEnter: (els) => gsap.fromTo(els, { y: -260, rotation: () => gsap.utils.random(-14, 14), opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.9, ease: "bounce.out", stagger: 0.06 }),
     onLeave: (els) => gsap.to(els, { y: 320, rotation: () => gsap.utils.random(-25, 25), opacity: 0, duration: 0.5, ease: "power2.in" }),
   });
@@ -296,6 +302,9 @@ function intro() {
     gsap.matchMedia()
       .add("(min-width: 64.0625rem)", () => { swallow({ trigger: hero, start: "top top", end: "+=70%", pin: true }); })
       .add("(max-width: 64rem)", () => { swallow({ trigger: storm, start: "top 35%", end: "bottom 15%" }); });
+    // this pin is made after every trigger below it: put it first and measure again, or they ignore its spacing
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
   }
 }
 
@@ -431,5 +440,7 @@ function scenes() {
       m.addEventListener("pointerleave", () => { mx(0); my(0); });
     }
   }
-  addEventListener("load", () => ScrollTrigger.refresh());
+  // scenes() starts after the fonts, often after "load" has fired: measure again once everything has its size
+  if (document.readyState === "complete") ScrollTrigger.refresh();
+  else addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
 }
