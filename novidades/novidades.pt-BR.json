@@ -16,16 +16,25 @@
   "next": {
     "correcoes": [
       { "t": "No app de celular, entrar ou criar conta guarda a sessão: não aparece mais “Sem conexão” logo depois de entrar, e abrir o app de novo, ou voltar da loja depois de “Copiar e abrir”, não pede o login outra vez.", "src": "4a65a44" },
-      { "t": "No Android, o teclado não cobre mais os campos de baixo, como o “Quero pagar até” do Novo alerta.", "src": "4a65a44" }
+      { "t": "No Android, o teclado não cobre mais os campos de baixo, como o “Quero pagar até” do Novo alerta.", "src": "4a65a44" },
+      { "t": "Quando a sessão acaba com o app aberto (a senha foi trocada em outro aparelho, por exemplo), o app leva para a tela de entrar com o aviso “Sua sessão terminou. Entre de novo.”, em vez de ficar em “Não deu para carregar”.", "src": "0b40082" },
+      { "t": "No computador, o link da mensagem abre também pelo teclado: Tab até o link e Enter.", "src": "7f36ea7" }
     ]
   },
   "releases": [
     {
       "date": "2026-12-02",
-      "version": "68e3a97",
-      "versions": ["68e3a97"],
+      "version": "6f34ccf",
+      "versions": ["68e3a97", "6f34ccf"],
+      "novo": [
+        { "t": "Link colado na conversa vira link: na conversa, no grupo, na Nat e no canal, o que começa com http:// ou https:// abre numa aba nova com um toque ou clique. O texto continua dando para selecionar e copiar.", "src": "6f34ccf" }
+      ],
       "melhorias": [
         { "t": "A página de Privacidade diz qual empresa cuida dos seus dados e não fala mais do login com Apple, que não está disponível.", "src": "fc538f7" }
+      ],
+      "correcoes": [
+        { "t": "A foto de quem ainda não pôs foto mostra as iniciais sem pegar símbolo do nome, como o “(” de “T(”.", "src": "1764608" },
+        { "t": "O leitor de tela diz “1 novidade” e “1 não lida”, no singular.", "src": "285eae6" }
       ]
     },
     {
