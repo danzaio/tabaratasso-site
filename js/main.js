@@ -338,7 +338,8 @@ function scenes() {
   const failFx = (ticket) => gsap.timeline({ paused: true })
     .to(ticket, { x: "+=10", duration: 0.05, repeat: 7, yoyo: true, ease: "none" })
     .to($(".check i", ticket), { scale: 1.8, duration: 0.18, yoyo: true, repeat: 1 }, 0)
-    .to(ticket, { y: () => innerHeight * 0.9, rotation: 26, opacity: 0, duration: 0.9, ease: "power2.in" }, ">0.1");
+    // o cupom com aviso não some: fica apagado no fim da lista, como no app
+    .to(ticket, { y: 40, rotation: 7, opacity: 0.4, duration: 0.7, ease: "back.out(2)" }, ">0.1");
   mm.add("(min-width: 64.0625rem)", () => {
     // the tickets wrap at rest (no motion, no JS); the pinned reel lays them in one row
     const section = $(".coupons");
